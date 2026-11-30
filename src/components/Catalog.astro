@@ -1,0 +1,189 @@
+---
+import { CATALOG_PRODUCTS, CATEGORIES } from '../data/catalog';
+import { SITE } from '../config';
+import ProductCard from './ProductCard.astro';
+
+const normalize = (value: string) =>
+  value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+
+const counts = Object.fromEntries(
+  CATEGORIES.map((category) => [
+    category.id,
+    category.id === 'all'
+      ? CATALOG_PRODUCTS.length
+      : CATALOG_PRODUCTS.filter((product) => product.category === category.id).length,
+  ]),
+) as Record<string, number>;
+
+const siteUrl = (Astro.site ?? new URL(SITE.url)).toString().replace(/\/$/, '');
+
+const itemListJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Catálogo técnico AQUAWORKS S.R.L. 2026',
+  numberOfItems: CATALOG_PRODUCTS.length,
+  itemListElement: CATALOG_PRODUCTS.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: product.name,
+    url: `${siteUrl}/#producto-${product.id}`,
+  })),
+};
+
+const itemListJsonLdString = JSON.stringify(itemListJsonLd).replace(/</g, '\\u003c');
+---
+
+<section id="catalogo" class="scroll-mt-24 bg-steel-50 py-16 lg:py-24">
+  <div class="section-shell">
+    <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-3xl">
+        <span class="eyebrow">Catálogo Interactivo 2026</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+          Especificaciones técnicas y cotización inmediata
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-steel-600 sm:text-base">
+          Explore las 21 líneas de productos, consulte fichas técnicas completas, seleccione medidas y arme su solicitud de
+          cotización. Todo el catálogo se entrega con respaldo normativo y trazabilidad de lote.
+        </p>
+      </div>
+      <div class="shrink-0 rounded-xl border border-steel-200 bg-white px-4 py-3 shadow-sm">
+        <span class="block text-[10px] font-bold tracking-wider text-steel-500 uppercase">Resultados</span>
+        <span id="results-counter" class="font-display text-sm font-bold text-navy-900 tabular-nums" aria-live="polite" aria-atomic="true">
+          Mostrando {CATALOG_PRODUCTS.length} productos técnicos
+        </span>
+      </div>
+    </div>
+
+    <div class="mb-6 rounded-2xl border border-steel-200 bg-white p-4 shadow-sm sm:p-5">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div class="relative flex-1">
+          <label for="catalog-search" class="sr-only">Buscar producto por nombre, código, norma o diámetro</label>
+          <svg
+            class="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-steel-400"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input
+            id="catalog-search"
+            type="search"
+            data-search-input
+            autocomplete="off"
+            placeholder="Buscar: válvula, brida, HDPE, DN 110, ISO 4427..."
+            class="field py-3 pr-12 pl-11"
+          />
+          <button
+            type="button"
+            data-clear-search
+            class="absolute top-1/2 right-1.5 hidden min-h-10 min-w-10 -translate-y-1/2 rounded-lg p-2.5 text-steel-500 transition-colors hover:bg-steel-100 hover:text-navy-900"
+            aria-label="Limpiar búsqueda"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="w-full lg:w-64">
+          <label for="dn-filter" class="sr-only">Filtrar por diámetro nominal</label>
+          <select id="dn-filter" data-dn-filter class="field py-3 font-medium">
+            <option value="">Todos los diámetros / modelos</option>
+            <option value="32">DN 32 mm (1 1/4")</option>
+            <option value="50">DN 50 mm (2")</option>
+            <option value="63">DN 63 mm (2")</option>
+            <option value="90">DN 90 mm (3")</option>
+            <option value="110">DN 110 mm (4")</option>
+            <option value="160">DN 160 mm (6")</option>
+            <option value="200">DN 200 mm (8")</option>
+            <option value="250">DN 250 mm (10")</option>
+            <option value="315">DN 315 mm (12")</option>
+            <option value="400">DN 400 mm (16")</option>
+            <option value="500">DN 500 mm (20")</option>
+            <option value="630">DN 630 mm (24")</option>
+            <option value="800">DN 800 mm (32")</option>
+          </select>
+        </div>
+
+        <button type="button" data-clear-filters class="btn-outline shrink-0 py-3">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+          </svg>
+          Limpiar filtros
+        </button>
+      </div>
+
+      <div class="mt-4 flex flex-col gap-2 border-t border-steel-100 pt-4">
+        <div class="flex gap-2 overflow-x-auto pb-1 scrollbar-thin" role="group" aria-label="Filtrar por categoría">
+          {CATEGORIES.map((category) => (
+            <button
+              type="button"
+              data-category={category.id}
+              aria-pressed={category.id === 'all' ? 'true' : 'false'}
+              class:list={[
+                'min-h-10 shrink-0 rounded-full px-3.5 py-2 text-xs font-semibold transition-colors',
+                category.id === 'all'
+                  ? 'bg-navy-900 text-white shadow-sm'
+                  : 'bg-steel-100 text-steel-700 hover:bg-steel-200',
+              ]}
+            >
+              {category.shortLabel}
+              <span class:list={['ml-1.5 text-[10px] tabular-nums', category.id === 'all' ? 'text-blue-200' : 'text-steel-500']}>
+                {counts[category.id]}
+              </span>
+            </button>
+          ))}
+        </div>
+        <p class="text-[11px] leading-relaxed text-steel-500">
+          El filtro por diámetro agrupa medidas comerciales. Para una medida exacta use el buscador (por ejemplo, “DN 65” o
+          “DE 75”).
+        </p>
+      </div>
+    </div>
+
+    <div id="products-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-products-grid>
+      {CATALOG_PRODUCTS.map((product) => (
+        <ProductCard
+          product={product}
+          searchText={normalize(
+            [
+              product.id,
+              product.categoryName,
+              product.name,
+              product.shortDesc,
+              product.fullDesc,
+              product.material,
+              product.pressure,
+              product.dnRangeText,
+              product.dnTags.join(' '),
+              product.options.join(' '),
+              product.norms.join(' '),
+            ].join(' '),
+          )}
+        />
+      ))}
+    </div>
+
+    <div id="no-results" class="rounded-2xl border border-dashed border-steel-300 bg-white p-10 text-center" data-no-results hidden>
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-steel-100">
+        <svg class="h-7 w-7 text-steel-500" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+      <h3 class="font-display text-lg font-bold text-navy-900">No encontramos productos con esos filtros</h3>
+      <p class="mx-auto mt-2 max-w-md text-sm text-steel-600">
+        Pruebe con otro término, limpie los filtros o consulte directamente por WhatsApp: manejamos medidas especiales y
+        fabricación a pedido.
+      </p>
+      <button type="button" data-clear-filters class="btn-dark mt-5">Ver todo el catálogo</button>
+    </div>
+
+    <script is:inline type="application/ld+json" set:html={itemListJsonLdString}></script>
+  </div>
+</section>

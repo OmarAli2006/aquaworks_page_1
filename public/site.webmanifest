@@ -1,0 +1,26 @@
+{
+  "name": "AQUAWORKS S.R.L. - Catálogo Técnico 2026",
+  "short_name": "AQUAWORKS",
+  "description": "Soluciones en agua, minería e industria: válvulas, bridas, accesorios HDPE PE100 y servicios de termofusión y electrofusión.",
+  "lang": "es-BO",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#0B2545",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

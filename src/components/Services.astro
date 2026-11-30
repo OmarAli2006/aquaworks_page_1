@@ -1,0 +1,229 @@
+---
+import { SERVICES } from '../data/services';
+import { whatsappUrl } from '../config';
+import ServiceCard from './ServiceCard.astro';
+import FormField from './FormField.astro';
+---
+
+<section id="servicios-fusion" class="scroll-mt-24 border-y border-steel-200 bg-white py-16 lg:py-24">
+  <div class="section-shell">
+    <div class="mx-auto mb-10 max-w-3xl text-center">
+      <span class="eyebrow">Servicios de Obra · HDPE</span>
+      <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+        Fusión molecular certificada, en taller o en obra
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-steel-600 sm:text-base">
+        Ejecutamos uniones por termofusión a tope y electrofusión con equipos calibrados, personal técnico y protocolos
+        documentados. Atendemos proyectos mineros, plantas de agua, riego tecnificado e industria en toda Bolivia.
+      </p>
+      <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-steel-200 bg-steel-50 px-4 py-2 text-[11px] font-semibold text-steel-600">
+        <span class="flex items-center gap-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          Cuadrillas propias
+        </span>
+        <span class="text-steel-300" aria-hidden="true">·</span>
+        <span>Equipos M160 – M500</span>
+        <span class="text-steel-300" aria-hidden="true">·</span>
+        <span>Cobertura nacional</span>
+      </div>
+    </div>
+
+    <div class="grid gap-6 xl:grid-cols-2">
+      <ServiceCard service={SERVICES.termofusion}>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <FormField
+            id="term-empresa"
+            name="empresa"
+            label="Empresa / Contacto"
+            placeholder="Nombre o empresa"
+            autocomplete="organization"
+            required
+          />
+          <FormField
+            id="term-telefono"
+            name="telefono"
+            label="Teléfono / WhatsApp"
+            type="tel"
+            placeholder="+591 ..."
+            autocomplete="tel"
+            inputmode="tel"
+            required
+          />
+        </div>
+        <FormField
+          id="term-ubicacion"
+          name="ubicacion"
+          label="Ubicación / Departamento"
+          placeholder="Ciudad, provincia o nombre del proyecto"
+          autocomplete="address-level2"
+          required
+        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <FormField
+            id="term-modalidad"
+            name="modalidad"
+            label="Modalidad"
+            type="select"
+            options={['Obra / montaje', 'Taller', 'Supervisión técnica']}
+            required
+          />
+          <FormField
+            id="term-sdr"
+            name="sdr"
+            label="SDR / Presión"
+            type="select"
+            options={['SDR 17 (PN10)', 'SDR 11 (PN16)', 'SDR 7.4 (PN25)', 'No definido']}
+            required
+          />
+        </div>
+        <FormField
+          id="term-diametros"
+          name="diametros"
+          label="Diámetros (DN / DE)"
+          placeholder="Ej: DN 110, 160, 250 mm"
+          required
+        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <FormField
+            id="term-cantidad"
+            name="cantidad"
+            label="Juntas / Metros estimados"
+            placeholder="Ej: 24 juntas / 180 m"
+            required
+          />
+          <FormField id="term-fecha" name="fecha" label="Fecha estimada" type="date" />
+        </div>
+        <FormField
+          id="term-obs"
+          name="obs"
+          label="Observaciones"
+          type="textarea"
+          placeholder="Tipo de fluido, presión de trabajo, acceso a obra, requerimientos de protocolo..."
+          rows={2}
+        />
+      </ServiceCard>
+
+      <ServiceCard service={SERVICES.electrofusion}>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <FormField
+            id="electro-empresa"
+            name="empresa"
+            label="Empresa / Contacto"
+            placeholder="Nombre o empresa"
+            autocomplete="organization"
+            required
+          />
+          <FormField
+            id="electro-telefono"
+            name="telefono"
+            label="Teléfono / WhatsApp"
+            type="tel"
+            placeholder="+591 ..."
+            autocomplete="tel"
+            inputmode="tel"
+            required
+          />
+        </div>
+        <FormField
+          id="electro-ubicacion"
+          name="ubicacion"
+          label="Ubicación / Obra"
+          placeholder="Ciudad, planta o nombre del proyecto"
+          autocomplete="address-level2"
+          required
+        />
+        <div class="grid gap-3 sm:grid-cols-2">
+          <FormField
+            id="electro-tipo"
+            name="tipo"
+            label="Tipo de trabajo"
+            type="select"
+            options={['Reparación / emergencia', 'Derivación / silleta', 'Instalación nueva', 'Empalme / conexión']}
+            required
+          />
+          <FormField
+            id="electro-energia"
+            name="energia"
+            label="Energía en sitio"
+            type="select"
+            options={['220 V monofásico', '110 V', 'Generador en obra', 'Por confirmar']}
+            required
+          />
+        </div>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <FormField
+            id="electro-diametros"
+            name="diametros"
+            label="Diámetros (DN / DE)"
+            placeholder="Ej: DN 63, 110, 160 mm"
+            required
+          />
+          <FormField
+            id="electro-cantidad"
+            name="cantidad"
+            label="Cantidad de accesorios"
+            placeholder="Ej: 12 acoples / 4 silletas"
+            required
+          />
+        </div>
+        <FormField id="electro-fecha" name="fecha" label="Fecha estimada" type="date" />
+        <FormField
+          id="electro-obs"
+          name="obs"
+          label="Notas adicionales"
+          type="textarea"
+          placeholder="Tipo de tubería, acceso, presión de línea, requerimientos especiales..."
+          rows={2}
+        />
+      </ServiceCard>
+    </div>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-3">
+      <div class="rounded-xl border border-steel-200 bg-steel-50 p-4">
+        <span class="font-mono text-[10px] font-bold text-hydro-600">01 / EVALUACIÓN</span>
+        <p class="mt-1.5 text-xs leading-relaxed text-steel-600">
+          Revisamos diámetros, SDR, presión de trabajo y acceso para definir equipo y procedimiento.
+        </p>
+      </div>
+      <div class="rounded-xl border border-steel-200 bg-steel-50 p-4">
+        <span class="font-mono text-[10px] font-bold text-hydro-600">02 / MOVILIZACIÓN</span>
+        <p class="mt-1.5 text-xs leading-relaxed text-steel-600">
+          Coordinamos cuadrilla, máquina de fusión, herramienta de raspe y consumibles certificados.
+        </p>
+      </div>
+      <div class="rounded-xl border border-steel-200 bg-steel-50 p-4">
+        <span class="font-mono text-[10px] font-bold text-hydro-600">03 / PROTOCOLO</span>
+        <p class="mt-1.5 text-xs leading-relaxed text-steel-600">
+          Ejecutamos la soldadura, registramos parámetros y entregamos informe de juntas y pruebas.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-8 overflow-hidden rounded-2xl bg-navy-900 p-5 text-white sm:p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amberind-500/15 text-amberind-400">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold">¿Su proyecto requiere supervisión o alquiler de equipos?</h3>
+            <p class="mt-1 text-xs text-blue-200">Coordine una visita técnica o solicite disponibilidad de máquinas y consumibles.</p>
+          </div>
+        </div>
+        <a
+          href={whatsappUrl('Hola AQUAWORKS S.R.L., necesito coordinar supervisión de soldadura o alquiler de equipos de termofusión/electrofusión.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy-900 transition-colors hover:bg-hydro-100"
+        >
+          Coordinar visita
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

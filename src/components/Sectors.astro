@@ -1,0 +1,90 @@
+---
+const sectors = [
+  {
+    title: 'Minería',
+    description: 'Conducción de pulpa, relaves, agua de proceso y drenaje en operaciones de alta exigencia.',
+    items: ['Impulsión y relaves', 'Agua industrial y contra incendio', 'Rehabilitación de líneas'],
+    icon: 'mountain',
+    accent: 'text-amberind-600 bg-amberind-500/10 border-amberind-500/20',
+  },
+  {
+    title: 'Agua Potable',
+    description: 'Redes matrices, aducciones, plantas de tratamiento y distribución con trazabilidad sanitaria.',
+    items: ['Aducciones y matrices', 'Conexiones domiciliarias', 'Plantas de tratamiento'],
+    icon: 'drop',
+    accent: 'text-hydro-600 bg-hydro-100 border-hydro-600/20',
+  },
+  {
+    title: 'Riego Tecnificado',
+    description: 'Cabezales de bombeo, matrices enterradas, sectorización y control para uso agrícola eficiente.',
+    items: ['Matrices y laterales', 'Válvulas de control', 'Sectorización de parcelas'],
+    icon: 'sprout',
+    accent: 'text-emerald-700 bg-emerald-50 border-emerald-500/20',
+  },
+  {
+    title: 'Industria & Energía',
+    description: 'Fluidos corrosivos, enfriamiento, vapor y procesos continuos con componentes certificados.',
+    items: ['Procesos y enfriamiento', 'Vapor y fluidos especiales', 'Contra incendio'],
+    icon: 'factory',
+    accent: 'text-steel-700 bg-steel-100 border-steel-300',
+  },
+];
+---
+
+<section id="sectores" class="scroll-mt-24 bg-white py-16 lg:py-24">
+  <div class="section-shell">
+    <div class="mx-auto mb-10 max-w-3xl text-center">
+      <span class="eyebrow">Sectores de Aplicación</span>
+      <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+        Soluciones para cada etapa del proyecto
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-steel-600 sm:text-base">
+        Desde la ingeniería de detalle hasta la puesta en marcha, seleccionamos materiales, presiones y métodos de unión
+        según las condiciones reales de operación.
+      </p>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {sectors.map((sector) => (
+        <article class="group rounded-2xl border border-steel-200 bg-white p-5 shadow-sm transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-md">
+          <div class:list={['flex h-12 w-12 items-center justify-center rounded-xl border', sector.accent]}>
+            {sector.icon === 'mountain' && (
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18L14 6l-3.5 6.5L8 9l-5 11z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 6l-2 4h4l-2-4z"></path>
+              </svg>
+            )}
+            {sector.icon === 'drop' && (
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3s-6 6.5-6 11a6 6 0 1012 0c0-4.5-6-11-6-11z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 14a3 3 0 003 3"></path>
+              </svg>
+            )}
+            {sector.icon === 'sprout' && (
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-7m0 0c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6zm0 0c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 21h14"></path>
+              </svg>
+            )}
+            {sector.icon === 'factory' && (
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V9l5 3V9l5 3V4h4v17"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M12 17h.01M16 17h.01"></path>
+              </svg>
+            )}
+          </div>
+          <h3 class="mt-4 font-display text-lg font-bold text-navy-900">{sector.title}</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-steel-600">{sector.description}</p>
+          <ul class="mt-3 space-y-1.5 border-t border-steel-100 pt-3">
+            {sector.items.map((item) => (
+              <li class="flex items-center gap-2 text-[11px] text-steel-600">
+                <span class="h-1 w-1 rounded-full bg-hydro-600" aria-hidden="true"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

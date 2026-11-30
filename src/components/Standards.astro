@@ -1,0 +1,109 @@
+---
+import { whatsappUrl } from '../config';
+
+const standards = [
+  {
+    code: 'ISO 4427-2 / -3',
+    title: 'Tuberías y accesorios PE100',
+    description: 'Dimensiones, presión nominal y aptitud al servicio para conducción de agua.',
+    applies: 'HDPE · Termofusión · Electrofusión',
+  },
+  {
+    code: 'EN 1092-1 / -2',
+    title: 'Bridas industriales',
+    description: 'Dimensiones, tolerancias y marcado de bridas PN10, PN16, PN25 y PN40.',
+    applies: 'Bridas · Portabridas · FFD',
+  },
+  {
+    code: 'DVS 2207-1 / -11',
+    title: 'Soldadura de termoplásticos',
+    description: 'Parámetros de termofusión para PE y PPR, incluyendo presión, temperatura y enfriamiento.',
+    applies: 'Termofusión · PPR · PE100',
+  },
+  {
+    code: 'ISO 21307',
+    title: 'Uniones por termofusión a tope',
+    description: 'Procedimientos de soldadura a tope para tuberías y accesorios de polietileno.',
+    applies: 'Servicio de obra · HDPE',
+  },
+  {
+    code: 'ASTM D-1418',
+    title: 'Clasificación de elastómeros',
+    description: 'Designación de cauchos EPDM, NBR y sus aplicaciones en sellado industrial.',
+    applies: 'Empaquetaduras · O-rings',
+  },
+  {
+    code: 'EN 681-1',
+    title: 'Sellos elastoméricos',
+    description: 'Requisitos de materiales para sellos en tuberías de agua y drenaje.',
+    applies: 'EPDM · Juntas · Válvulas',
+  },
+];
+
+const quality = [
+  { title: 'Trazabilidad de lote', text: 'Identificación de colada, proveedor y certificado de material.' },
+  { title: 'Control dimensional', text: 'Verificación de espesores, diámetros y presión nominal.' },
+  { title: 'Protocolo de pruebas', text: 'Registro de parámetros y pruebas hidrostáticas cuando aplica.' },
+];
+---
+
+<section id="normativas" class="scroll-mt-24 border-y border-steel-200 bg-steel-50 py-16 lg:py-24">
+  <div class="section-shell">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-4">
+        <span class="eyebrow">Normativas y Certificaciones</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">
+          Respaldo técnico en cada componente
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-steel-600">
+          Trabajamos con líneas de producto fabricadas y ensayadas bajo normas internacionales. La norma aplicable depende
+          del material, la presión y el método de unión; consulte la ficha técnica de cada producto.
+        </p>
+
+        <div class="mt-6 space-y-2.5">
+          {quality.map((item) => (
+            <div class="flex items-start gap-3 rounded-xl border border-steel-200 bg-white p-3.5">
+              <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-bold text-navy-900">{item.title}</p>
+                <p class="mt-0.5 text-[11px] leading-relaxed text-steel-600">{item.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <a
+          href={whatsappUrl('Hola AQUAWORKS S.R.L., solicito el catálogo técnico PDF y certificados de materiales de la línea de mi interés.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-whatsapp mt-5 w-full py-3"
+        >
+          <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path>
+          </svg>
+          Solicitar catálogo PDF
+        </a>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2 lg:col-span-8">
+        {standards.map((standard) => (
+          <article class="rounded-xl border border-steel-200 bg-white p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-lg bg-navy-900 px-2.5 py-1 font-mono text-[10px] font-bold text-white">{standard.code}</span>
+              <svg class="h-4 w-4 text-hydro-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+            <h3 class="mt-2.5 font-display text-sm font-bold text-navy-900">{standard.title}</h3>
+            <p class="mt-1 text-[11px] leading-relaxed text-steel-600">{standard.description}</p>
+            <p class="mt-2.5 border-t border-steel-100 pt-2 text-[10px] font-semibold text-hydro-600">{standard.applies}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
